@@ -1,53 +1,65 @@
-Once the plugin is enabled in the Plugin Center, use the global `imgui` object directly (requires AutoJs6 6.8.0 or later); there is no need to call `plugins.load`.
+The ImGui plugin brings the Dear ImGui immediate-mode interface to AutoJs6 scripts: through the global object `imgui`, scripts draw widgets in a floating window, in the current AutoJs6 screen or in a full-screen layer. It suits lightweight interfaces such as debug panels, parameter tuning and status displays.
 
-Create mutable references before opening the floating window:
+### Getting started
+
+1. Make sure this plugin is enabled in the AutoJs6 Plugin Center.
+2. Run `imgui.runExample("widget-overview")` in a script to open a built-in example; the first time a floating window opens, grant AutoJs6 the floating window permission when prompted.
+3. Write your own windows with `imgui.createWindow`, following the examples below.
+
+### Main features
+
+- **Three window kinds**: a floating window (`launchFloaty`), full-screen drawing in the current AutoJs6 screen (`launch`) and a privileged layer started through Shizuku or Root (`launchPrivileged`).
+- **Widgets**: more than 60 widgets such as buttons, sliders, input fields and tables, plus menus, popups and tooltips; helpers such as `withWindow` and `withTable` pair the begin and end calls.
+- **Ready-made components**: a log window (`logWindow`), toasts (`toast`), dialogs that return a Promise (`alert`, `confirm` and others), a frame rate panel and a data table.
+- **Appearance**: built-in themes (`Themes`) and appearance presets (`Appearance`); TTF or OTF fonts can be loaded, and common Simplified Chinese glyphs and Material icons are built in.
+- **Images and drawing**: `createTexture` shows an image or screenshot as a texture, and draw lists provide lines, shapes, text and images.
+- **Session control**: while running, switch touch passthrough, transparency and screenshot protection, collapse to a mini floating ball, save the window layout or capture the window as an image.
+- **Built-in examples**: 10 runnable examples; list them with `imgui.listExamples()` and read the source with `imgui.getExampleSource(name)`.
+
+### Using it in scripts
+
+The following script opens a floating window with a toggle, a slider and a button. The render callback runs once per frame, widgets are drawn again every frame, and values to keep are created with `imgui.ref`:
 
 ```js
-var enabled = imgui.bool(true);
-var level = imgui.float(0.5);
+let enabled = imgui.ref(true);
+let volume = imgui.ref(0.5);
 
-var overlay = imgui.createWindow(function (ui, window) {
-    ui.setNextWindowPos(0, 0, ui.Cond.Always);
-    ui.setNextWindowSize(ui.dp(window.width), ui.dp(window.height), ui.Cond.Always);
-    ui.withWindow(
-        "ImGui controls",
-        null,
-        ui.WindowFlags.NoMove | ui.WindowFlags.NoResize | ui.WindowFlags.NoCollapse,
-        function () {
-            ui.text("Dear ImGui " + ui.version());
-            ui.toggle("Enabled", enabled);
-            ui.sliderFloat("Level", level, 0, 1, "%.2f");
-            if (ui.button("Close", 120, 0)) {
-                window.close();
-            }
+imgui.createWindow(function (ui, session) {
+    ui.withWindow("Panel", null, ui.WindowFlags.NoCollapse, function () {
+        ui.text("Dear ImGui " + ui.version());
+        ui.toggle("Enabled", enabled);
+        ui.sliderFloat("Volume", volume, 0, 1, "%.2f");
+        if (ui.button("Close")) {
+            session.close();
         }
-    );
-}, {
-    width: 360,
-    height: 240,
-    fontSize: 16,
-    theme: imgui.Themes.ModernDark,
-    appearance: imgui.Appearance.Rounded,
-    fps: 60
-});
+    });
+}, { width: 320, height: 220, theme: imgui.Themes.ModernDark });
 ```
 
-Window sizes and positions (`width`, `height`, `x`, `y`, session fields and events) and `fontSize` are dp; coordinates inside a frame are px, so convert with `ui.dp()` / `ui.px()`. Event and button callbacks run on the script thread. Focusing `inputText` automatically opens the system IME with composing-text support. Drag a blank area to move the floating window; a two-finger vertical swipe scrolls with inertia, and a one-finger long press emits a right click. Pass `movable: false` to disable dragging. Use `fontPath` to load a readable TTF or OTF file when the system font does not cover the required characters.
+List the built-in examples and open one of them (it closes after 3 seconds):
 
-Use `Themes` / `setTheme`, `setStyleProperties`, and `Appearance` for visual presets. `createWindow.fonts` preloads asset or file fonts for `pushFont` / `withFont`; the bundled CJK fallback and Material icon subset are merged automatically, with icons available through `Icons` / `icon(name)`.
+```js
+console.log(imgui.listExamples().join(", "));
+imgui.runExample("widget-overview", { autoCloseMs: 3000 });
+```
 
-`createTexture` accepts a path, encoded bytes, Android `Bitmap`, or an AutoJs6 `Image` from `images.read` or screen capture. Use `image` / `imageButton` to display it and call `dispose()` when no longer needed; the session releases any remaining textures automatically. `getWindowDrawList`, `getForegroundDrawList`, and `getBackgroundDrawList` provide line, shape, text, and image primitives in Surface-pixel coordinates.
+- Sizes and positions in the `createWindow` options are in dp, while coordinates and sizes inside a frame are in px; convert with `ui.dp()` and `ui.px()`.
+- AutoJs6 runs one session at a time, and a new session closes the old one; one session can submit several root windows.
+- `imgui` works only in Rhino scripts. Node.js and Bun scripts can start a Rhino script that opens the window with `engines.execScript` and talk to it through `events.broadcast`.
 
-Overlay sessions use `TouchMode.Auto` by default, keeping ImGui windows interactive while passing blank areas through. The session can change touchability, alpha, and security; collapse to a low-FPS mini bubble; create independent `addButtonEx` buttons; persist layout with `iniPath`; and publish lifecycle events. Use `imgui.launch(...)` for a full-screen Surface in the currently resumed AutoJs6 Activity. One native session may contain multiple `begin` / `withWindow` roots; creating a new session closes the previous one.
+### Requirements
 
-`setMoreTouch(true)` enables Android split touch for the main window and independent buttons. `launchPrivileged(callback, {backend: "auto"})` explicitly selects the production SurfaceFlinger mode and reuses AutoJs6's existing Shizuku/root authorization without overlay permission; direct `/dev/input` is observational and never grabs the touchscreen. `getBackendCapabilities()` reports the host state without elevating privileges.
+- Android 7.0 or later, AutoJs6 6.8.0 or later, and a device that supports OpenGL ES 3.0.
+- Floating windows need the AutoJs6 floating window permission; the privileged layer needs Shizuku or Root set up in AutoJs6 and no floating window permission.
 
-`session.capture({region})` returns the window as an `Image` for `images.save`; the region is in dp, and a privileged window can only be captured between two frames. `createWindow({systemCjkFont: true})` lets the system draw CJK characters outside the bundled font, and `pinchZoom: true` lets two fingers change the font scale (`session.fontScale`, `session.setFontScale`). In privileged mode a text field opens a temporary AutoJs6 input box, which needs the overlay permission.
+### FAQ
 
-Tables, context popups, menus, tooltips, style stacks, and 60+ widgets are available; helpers such as `withTable`, `withPopupModal`, `withContextItem`, and `withMenuBar` pair begin/end calls safely. See the project README and Roadmap for the full API overview.
+**Why some characters are shown as `?`**
 
-Stateful controls also accept lightweight references from `imgui.ref(value)` or plain `{ value: ... }` objects; the legacy `bool`, `float`, `int`, `string`, and color-array helpers remain compatible. Session-managed `logWindow`, `toast`, Promise dialogs, `statsOverlay`, and `dataTable` components render after the user callback and close automatically with their session.
+The built-in font only covers common Simplified Chinese, kana and CJK punctuation, so Traditional-only and rare characters and Korean are shown as `?`. Pass `systemCjkFont: true` in the `createWindow` options to let the system draw missing characters, or load a TTF or OTF font with `fontPath`.
 
-Run any of the seven bundled examples with `imgui.runExample("widget-overview")`, `"parameter-panel"`, `"log-hud"`, `"data-table-demo"`, `"theme-gallery"`, `"error-handling"`, or `"background-task"`; discover them through `listExamples` and inspect their source through `getExampleSource`. AutoJs6 6.8 Plugin Center does not yet expose a generic one-click example action.
+**Why an existing window closes when a new one opens**
 
-Version 1.7 also publishes complete editor declarations at `types/imgui.d.ts`. Runtime safety limits are available as `imgui.Limits` (64 KiB text input, 512 selection items, and 2,048 queued input events); over-limit API input is rejected instead of silently truncated.
+AutoJs6 runs only one ImGui session at a time, and a new session closes the old one, including sessions of other scripts. For several panels, submit several root windows with `withWindow` in the render callback of one session.
+
+See [AutoJs6 documentation > ImGui](https://docs.autojs6.com/#/imgui) for the complete API, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) for other information.

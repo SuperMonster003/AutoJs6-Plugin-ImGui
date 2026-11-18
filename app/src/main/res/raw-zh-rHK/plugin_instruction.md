@@ -1,53 +1,65 @@
-在插件中心啟用插件後直接使用全域物件 `imgui` (需要 AutoJs6 6.8.0 或以上版本), 不需要呼叫 `plugins.load`.
+ImGui 插件把 Dear ImGui 即時模式介面帶進 AutoJs6 腳本: 腳本透過全局物件 `imgui` 在懸浮窗, AutoJs6 目前介面或全屏圖層中繪製控件, 適合調試面板, 參數調節與運行狀態顯示等輕量介面.
 
-在開啟浮動視窗前建立可變參照物件:
+### 開始使用
+
+1. 確認 AutoJs6 插件中心裏本插件已啟用.
+2. 在腳本中運行 `imgui.runExample("widget-overview")` 開啟內置範例; 首次開啟懸浮窗時按提示授予 AutoJs6 懸浮窗權限.
+3. 參照下文的範例, 用 `imgui.createWindow` 編寫自己的視窗.
+
+### 主要功能
+
+- **三種視窗**: 懸浮窗 (`launchFloaty`), 在 AutoJs6 目前介面中全屏繪製 (`launch`), 以及經 Shizuku 或 Root 啟動的特權圖層 (`launchPrivileged`).
+- **控件**: 按鈕, 滑桿, 輸入框, 表格等 60 餘種控件, 以及選單, 彈窗與工具提示; `withWindow`, `withTable` 等方法自動配對開始與結束調用.
+- **現成組件**: 日誌視窗 (`logWindow`), 提示 (`toast`), 返回 Promise 的對話框 (`alert`, `confirm` 等), 幀率面板與數據表格.
+- **外觀**: 內置主題 (`Themes`) 與外觀預設 (`Appearance`); 可載入 TTF 或 OTF 字型, 內置常用簡體中文字形與 Material 圖示.
+- **圖像與繪製**: `createTexture` 把圖片或截圖變成紋理顯示, 繪製列表提供線條, 圖形, 文字與圖像.
+- **會話控制**: 運行中可切換觸控穿透, 透明度與防截圖, 收起為迷你懸浮球, 儲存視窗佈局, 也可以把視窗擷取為圖片.
+- **內置範例**: 10 個可運行的範例, 用 `imgui.listExamples()` 列出, 用 `imgui.getExampleSource(name)` 查看源碼.
+
+### 在腳本中使用
+
+以下腳本開啟一個帶開關, 滑桿與按鈕的懸浮窗. 渲染回調每幀調用一次, 控件需要每幀重新繪製, 需要保存的值用 `imgui.ref` 建立:
 
 ```js
-var enabled = imgui.bool(true);
-var level = imgui.float(0.5);
+let enabled = imgui.ref(true);
+let volume = imgui.ref(0.5);
 
-var overlay = imgui.createWindow(function (ui, window) {
-    ui.setNextWindowPos(0, 0, ui.Cond.Always);
-    ui.setNextWindowSize(ui.dp(window.width), ui.dp(window.height), ui.Cond.Always);
-    ui.withWindow(
-        "ImGui 控制面板",
-        null,
-        ui.WindowFlags.NoMove | ui.WindowFlags.NoResize | ui.WindowFlags.NoCollapse,
-        function () {
-            ui.text("Dear ImGui " + ui.version());
-            ui.toggle("啟用", enabled);
-            ui.sliderFloat("數值", level, 0, 1, "%.2f");
-            if (ui.button("關閉", 120, 0)) {
-                window.close();
-            }
+imgui.createWindow(function (ui, session) {
+    ui.withWindow("Panel", null, ui.WindowFlags.NoCollapse, function () {
+        ui.text("Dear ImGui " + ui.version());
+        ui.toggle("Enabled", enabled);
+        ui.sliderFloat("Volume", volume, 0, 1, "%.2f");
+        if (ui.button("Close")) {
+            session.close();
         }
-    );
-}, {
-    width: 360,
-    height: 240,
-    fontSize: 16,
-    theme: imgui.Themes.ModernDark,
-    appearance: imgui.Appearance.Rounded,
-    fps: 60
-});
+    });
+}, { width: 320, height: 220, theme: imgui.Themes.ModernDark });
 ```
 
-視窗尺寸與位置 (`width`, `height`, `x`, `y`, 會話欄位與事件) 以及 `fontSize` 使用 dp; 幀內座標是 px, 用 `ui.dp()` / `ui.px()` 換算. 事件與按鈕回調在腳本線程執行. 聚焦 `inputText` 會自動顯示支援組合文字的系統輸入法. 拖動空白區域可以移動浮動視窗; 雙指縱向滑動帶慣性捲動, 單指長按模擬右鍵. 傳入 `movable: false` 可停用拖動. 如果系統字型無法顯示所需字元, 可透過 `fontPath` 載入 TTF 或 OTF 字型檔案.
+列出內置範例, 並開啟其中一個 (3 秒後自動關閉):
 
-可用 `Themes` / `setTheme`、`setStyleProperties` 與 `Appearance` 快速設定視覺效果. `createWindow.fonts` 可預載 assets 或檔案字型供 `pushFont` / `withFont` 切換; 內置 CJK 後備和 Material 圖示子集會自動合併, 圖示可由 `Icons` / `icon(name)` 取得.
+```js
+console.log(imgui.listExamples().join(", "));
+imgui.runExample("widget-overview", { autoCloseMs: 3000 });
+```
 
-`createTexture` 支援路徑、編碼位元組、Android `Bitmap`, 以及來自 `images.read` 或截圖的 AutoJs6 `Image`. 用 `image` / `imageButton` 顯示紋理, 不再使用時呼叫 `dispose()`; 會話會自動釋放餘下紋理. `getWindowDrawList`、`getForegroundDrawList` 與 `getBackgroundDrawList` 提供線條、圖形、文字和圖像原語, 座標採用 Surface 像素.
+- `createWindow` 選項中的尺寸與位置單位是 dp, 幀內的座標與尺寸單位是 px, 用 `ui.dp()` 與 `ui.px()` 換算.
+- AutoJs6 中同一時間只有一個會話, 新建會話會關閉舊會話; 一個會話中可以提交多個根視窗.
+- `imgui` 只能在 Rhino 腳本中使用. Node.js 與 Bun 腳本可以用 `engines.execScript` 啟動一段開啟視窗的 Rhino 腳本, 兩者用 `events.broadcast` 通訊.
 
-懸浮窗會話預設使用 `TouchMode.Auto`, 保持 ImGui 視窗可互動並讓空白區域點擊穿透. 會話可動態切換觸控/透明度/防截屏, 收起為低幀率迷你懸浮球, 建立獨立 `addButtonEx`, 透過 `iniPath` 保存佈局並發佈生命週期事件. `imgui.launch(...)` 可在目前前台 AutoJs6 Activity 中使用全屏 Surface. 一個原生會話可包含多個 `begin` / `withWindow` 根視窗; 新建會話會關閉舊會話.
+### 運行要求
 
-`setMoreTouch(true)` 可為主視窗和獨立按鈕啟用 Android split-touch. `launchPrivileged(callback, {backend: "auto"})` 明確選擇生產級 SurfaceFlinger 模式, 重用 AutoJs6 現有 Shizuku/root 授權且毋須懸浮視窗權限; `/dev/input` 只作觀察且不會獨佔觸控螢幕. `getBackendCapabilities()` 可在不提權的情況下報告宿主狀態.
+- Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本, 裝置需支援 OpenGL ES 3.0.
+- 懸浮窗需要 AutoJs6 的懸浮窗權限; 特權圖層需要先在 AutoJs6 中配置好 Shizuku 或 Root, 不需要懸浮窗權限.
 
-`session.capture({region})` 把視窗傳回為 `Image`, 可交給 `images.save`; region 的單位是 dp, 特權模式的視窗只能在兩幀之間擷取. `createWindow({systemCjkFont: true})` 讓系統繪製內置字型之外的 CJK 字元, `pinchZoom: true` 讓雙指捏合調整字型縮放 (`session.fontScale`, `session.setFontScale`). 特權模式下文字欄會開啟 AutoJs6 的臨時輸入框, 需要懸浮視窗權限.
+### 常見問題
 
-插件提供表格/快顯選單/選單/工具提示/樣式堆疊與 60 餘個控制項, `withTable`, `withPopupModal`, `withContextItem`, `withMenuBar` 等輔助方法可安全配對 begin/end 呼叫. 完整 API 概覽可參閱專案 README 與 Roadmap.
+**部分文字顯示為 `?` 的原因**
 
-有狀態控制項亦支援 `imgui.ref(value)` 輕量引用或普通 `{ value: ... }` 物件; 原有 `bool`、`float`、`int`、`string` 與顏色陣列輔助方法保持相容. 會話託管的 `logWindow`、`toast`、Promise 對話框、`statsOverlay` 和 `dataTable` 會在用戶回調之後渲染, 並隨會話自動關閉.
+內置字型只包含常用簡體中文, 假名與 CJK 標點, 繁體專用字, 生僻字與韓文會顯示為 `?`. 在 `createWindow` 的選項中傳入 `systemCjkFont: true` 可讓系統繪製缺少的字元, 也可以用 `fontPath` 載入 TTF 或 OTF 字型.
 
-可用 `imgui.runExample("widget-overview")`, `"parameter-panel"`, `"log-hud"`, `"data-table-demo"`, `"theme-gallery"`, `"error-handling"` 或 `"background-task"` 運行七個內置範例, 透過 `listExamples` 探索範例, 透過 `getExampleSource` 查看原始碼. AutoJs6 6.8 插件中心目前尚未提供通用的一鍵運行範例操作.
+**開啟新視窗時原有視窗被關閉的原因**
 
-v1.7 亦在 `types/imgui.d.ts` 發佈完整編輯器聲明. 執行期安全上限可透過 `imgui.Limits` 查詢 (文字輸入 64 KiB、選擇項 512 個、輸入事件隊列 2,048 條); API 會明確拒絕超限輸入, 不再靜默截斷.
+AutoJs6 中同一時間只能有一個 ImGui 會話, 新建會話會關閉舊會話, 其他腳本的會話也是如此. 需要多個面板時, 在同一個會話的渲染回調中用 `withWindow` 提交多個根視窗.
+
+完整的 API 見 [AutoJs6 文檔 > ImGui](https://docs.autojs6.com/#/imgui), 其他資訊見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).

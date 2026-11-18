@@ -1,53 +1,65 @@
-プラグインセンターでプラグインを有効にした後は, グローバルオブジェクト `imgui` を直接使用できます (AutoJs6 6.8.0 以降が必要). `plugins.load` を呼び出す必要はありません.
+ImGui プラグインは Dear ImGui の即時モード UI を AutoJs6 のスクリプトに提供します. スクリプトはグローバルオブジェクト `imgui` を通じて, フローティングウィンドウ, AutoJs6 の現在の画面, 全画面レイヤーにウィジェットを描画できます. デバッグパネル, パラメーター調整, 状態表示などの軽量な画面に向いています.
 
-フローティングウィンドウを開く前に可変参照を作成します:
+### はじめに
+
+1. AutoJs6 のプラグインセンターで本プラグインが有効になっていることを確認します.
+2. スクリプトで `imgui.runExample("widget-overview")` を実行して内蔵サンプルを開きます. 初めてフローティングウィンドウを開くときは, 表示に従って AutoJs6 にフローティングウィンドウの権限を付与してください.
+3. 以下の例を参考に, `imgui.createWindow` で独自のウィンドウを作成します.
+
+### 主な機能
+
+- **3 種類のウィンドウ**: フローティングウィンドウ (`launchFloaty`), AutoJs6 の現在の画面への全画面描画 (`launch`), Shizuku または Root で起動する特権レイヤー (`launchPrivileged`).
+- **ウィジェット**: ボタン, スライダー, 入力欄, テーブルなど 60 種類以上のウィジェットと, メニュー, ポップアップ, ツールチップ. `withWindow` や `withTable` などのヘルパーが開始と終了の呼び出しを対にします.
+- **既製のコンポーネント**: ログウィンドウ (`logWindow`), トースト (`toast`), Promise を返すダイアログ (`alert`, `confirm` など), フレームレートパネル, データテーブル.
+- **外観**: 内蔵テーマ (`Themes`) と外観プリセット (`Appearance`). TTF または OTF フォントを読み込め, よく使う簡体字中国語の字形と Material アイコンを内蔵しています.
+- **画像と描画**: `createTexture` で画像やスクリーンショットをテクスチャとして表示し, 描画リストで線, 図形, 文字, 画像を描けます.
+- **セッション制御**: 実行中にタッチの透過, 透明度, スクリーンショット防止を切り替え, ミニフローティングボールに折りたたみ, ウィンドウ配置を保存し, ウィンドウを画像として取得できます.
+- **内蔵サンプル**: 実行できるサンプルが 10 個あり, `imgui.listExamples()` で一覧を, `imgui.getExampleSource(name)` でソースを確認できます.
+
+### スクリプトでの使い方
+
+次のスクリプトはトグル, スライダー, ボタンのあるフローティングウィンドウを開きます. 描画コールバックは毎フレーム呼ばれ, ウィジェットは毎フレーム描き直します. 保持する値は `imgui.ref` で作成します:
 
 ```js
-var enabled = imgui.bool(true);
-var level = imgui.float(0.5);
+let enabled = imgui.ref(true);
+let volume = imgui.ref(0.5);
 
-var overlay = imgui.createWindow(function (ui, window) {
-    ui.setNextWindowPos(0, 0, ui.Cond.Always);
-    ui.setNextWindowSize(ui.dp(window.width), ui.dp(window.height), ui.Cond.Always);
-    ui.withWindow(
-        "ImGui コントロール",
-        null,
-        ui.WindowFlags.NoMove | ui.WindowFlags.NoResize | ui.WindowFlags.NoCollapse,
-        function () {
-            ui.text("Dear ImGui " + ui.version());
-            ui.toggle("有効", enabled);
-            ui.sliderFloat("レベル", level, 0, 1, "%.2f");
-            if (ui.button("閉じる", 120, 0)) {
-                window.close();
-            }
+imgui.createWindow(function (ui, session) {
+    ui.withWindow("Panel", null, ui.WindowFlags.NoCollapse, function () {
+        ui.text("Dear ImGui " + ui.version());
+        ui.toggle("Enabled", enabled);
+        ui.sliderFloat("Volume", volume, 0, 1, "%.2f");
+        if (ui.button("Close")) {
+            session.close();
         }
-    );
-}, {
-    width: 360,
-    height: 240,
-    fontSize: 16,
-    theme: imgui.Themes.ModernDark,
-    appearance: imgui.Appearance.Rounded,
-    fps: 60
-});
+    });
+}, { width: 320, height: 220, theme: imgui.Themes.ModernDark });
 ```
 
-ウィンドウのサイズと位置 (`width`, `height`, `x`, `y`, セッションのフィールドとイベント) と `fontSize` は dp です. フレーム内の座標は px なので `ui.dp()` / `ui.px()` で換算します. イベントとボタンのコールバックはスクリプトスレッドで実行されます. `inputText` にフォーカスすると変換中テキスト対応のシステム IME が自動表示されます. 空白領域のドラッグで移動でき, 二本指の縦スワイプは慣性スクロール, 一本指の長押しは右クリックになります. `movable: false` で移動を無効にできます. システムフォントに必要な文字がない場合は `fontPath` で TTF または OTF ファイルを読み込みます.
+内蔵サンプルを一覧表示し, その 1 つを開きます (3 秒後に自動で閉じます):
 
-`Themes` / `setTheme`、`setStyleProperties`、`Appearance` で外観を設定できます. `createWindow.fonts` は assets またはファイルフォントを `pushFont` / `withFont` 用に読み込み、CJK フォールバックと Material アイコンは自動マージされて `Icons` / `icon(name)` から利用できます.
+```js
+console.log(imgui.listExamples().join(", "));
+imgui.runExample("widget-overview", { autoCloseMs: 3000 });
+```
 
-`createTexture` はパス、エンコード済みバイト列、Android `Bitmap`、`images.read` やスクリーンショットの AutoJs6 `Image` に対応します. `image` / `imageButton` で表示し、不要になったら `dispose()` を呼び出してください. 残ったテクスチャはセッションが自動解放します. `getWindowDrawList` / `getForegroundDrawList` / `getBackgroundDrawList` は Surface ピクセル座標の線・図形・テキスト・画像プリミティブを提供します.
+- `createWindow` のオプションのサイズと位置の単位は dp, フレーム内の座標とサイズの単位は px で, `ui.dp()` と `ui.px()` で換算します.
+- AutoJs6 では同時に 1 つのセッションしか実行できず, 新しいセッションは古いセッションを閉じます. 1 つのセッションで複数のルートウィンドウを提出できます.
+- `imgui` は Rhino スクリプトでのみ使用できます. Node.js と Bun のスクリプトは `engines.execScript` でウィンドウを開く Rhino スクリプトを起動し, `events.broadcast` で通信できます.
 
-オーバーレイは既定で `TouchMode.Auto` を使い、ImGui ウィンドウを操作可能に保ちながら空白領域のタッチを透過します。セッションはタッチ/透明度/セキュリティの変更、低 FPS ミニバブルへの折りたたみ、独立した `addButtonEx`、`iniPath` での配置保存、イベント通知に対応します。`imgui.launch(...)` は現在 resumed の AutoJs6 Activity で全画面 Surface を使います。1 つのネイティブセッションに複数の `begin` / `withWindow` ルートを作成でき、新しいセッションは以前のセッションを閉じます。
+### 動作要件
 
-`setMoreTouch(true)` はメインウィンドウと独立ボタンで Android の split-touch を有効にします。`launchPrivileged(callback, {backend: "auto"})` は本番 SurfaceFlinger モードを明示的に選択し、AutoJs6 の既存 Shizuku/root 認可を再利用するためオーバーレイ権限は不要です。`/dev/input` は観測のみでタッチスクリーンを独占しません。`getBackendCapabilities()` は昇格せずホスト状態を報告します。
+- Android 7.0 以降, AutoJs6 6.8.0 以降, OpenGL ES 3.0 に対応した端末.
+- フローティングウィンドウには AutoJs6 のフローティングウィンドウの権限が必要です. 特権レイヤーには AutoJs6 で Shizuku または Root を設定しておく必要があり, フローティングウィンドウの権限は不要です.
 
-`session.capture({region})` はウィンドウを `Image` として返し, `images.save` に渡せます. region の単位は dp で, 特権モードのウィンドウは 2 フレームの間でのみ取得できます. `createWindow({systemCjkFont: true})` は同梱フォントにない CJK 文字をシステムに描画させ, `pinchZoom: true` は 2 本指でフォント倍率を変更します (`session.fontScale`, `session.setFontScale`). 特権モードのテキスト欄は AutoJs6 の一時入力ボックスを開き, オーバーレイ権限が必要です.
+### よくある質問
 
-テーブル/コンテキストポップアップ/メニュー/ツールチップ/スタイルスタックと 60 以上のコントロールを利用できます. `withTable`, `withPopupModal`, `withContextItem`, `withMenuBar` は begin/end 呼び出しを安全にペアリングします. API の全体像はプロジェクトの README とロードマップを参照してください.
+**一部の文字が `?` と表示される理由**
 
-ステートフルコントロールは `imgui.ref(value)` で作る軽量参照や通常の `{ value: ... }` オブジェクトも受け付け、従来の `bool`、`float`、`int`、`string`、カラー配列ヘルパーとの互換性も維持します。セッション管理の `logWindow`、`toast`、Promise ダイアログ、`statsOverlay`、`dataTable` はユーザーコールバックの後に描画され、セッションとともに自動終了します。
+内蔵フォントは常用の簡体字中国語, かな, CJK 句読点のみを収録しているため, 繁体字専用の字, 難読字, ハングルは `?` と表示されます. `createWindow` のオプションに `systemCjkFont: true` を渡すとシステムが不足する文字を描画し, `fontPath` で TTF または OTF フォントを読み込むこともできます.
 
-7 つの同梱サンプルは `imgui.runExample("widget-overview")`, `"parameter-panel"`, `"log-hud"`, `"data-table-demo"`, `"theme-gallery"`, `"error-handling"`, `"background-task"` で実行でき, `listExamples` で一覧, `getExampleSource` でソースを確認できます. AutoJs6 6.8 のプラグインセンターには, 汎用的なワンクリック実行操作はまだありません.
+**新しいウィンドウを開くと既存のウィンドウが閉じる理由**
 
-v1.7 は完全なエディター宣言を `types/imgui.d.ts` に公開します。実行時上限は `imgui.Limits`（テキスト 64 KiB、選択項目 512 件、入力イベント 2,048 件）で確認でき、超過入力は暗黙に切り詰めず拒否されます。
+AutoJs6 では ImGui のセッションを同時に 1 つしか実行できず, 新しいセッションは他のスクリプトのものも含めて古いセッションを閉じます. 複数のパネルが必要な場合は, 1 つのセッションの描画コールバックで `withWindow` を使って複数のルートウィンドウを提出してください.
+
+API の全体は [AutoJs6 ドキュメント > ImGui](https://docs.autojs6.com/#/imgui) を, その他の情報は [プロジェクトホームページ](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) を参照してください.

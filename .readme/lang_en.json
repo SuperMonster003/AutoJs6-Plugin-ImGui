@@ -75,5 +75,47 @@
   "text_link_autojs6": "AutoJs6 project",
   "text_link_dear_imgui": "Dear ImGui official project",
   "text_link_docs": "Documentation index",
-  "text_link_roadmap": "Capability roadmap"
+  "text_link_roadmap": "Capability roadmap",
+  "instruction_p_what": "The ImGui plugin brings the Dear ImGui immediate-mode interface to AutoJs6 scripts: through the global object `imgui`, scripts draw widgets in a floating window, in the current AutoJs6 screen or in a full-screen layer. It suits lightweight interfaces such as debug panels, parameter tuning and status displays.",
+  "instruction_h3_start": "Getting started",
+  "instruction_start_steps": [
+    "Make sure this plugin is enabled in the AutoJs6 Plugin Center.",
+    "Run `imgui.runExample(\"widget-overview\")` in a script to open a built-in example; the first time a floating window opens, grant AutoJs6 the floating window permission when prompted.",
+    "Write your own windows with `imgui.createWindow`, following the examples below."
+  ],
+  "instruction_h3_features": "Main features",
+  "instruction_features": [
+    "**Three window kinds**: a floating window (`launchFloaty`), full-screen drawing in the current AutoJs6 screen (`launch`) and a privileged layer started through Shizuku or Root (`launchPrivileged`).",
+    "**Widgets**: more than 60 widgets such as buttons, sliders, input fields and tables, plus menus, popups and tooltips; helpers such as `withWindow` and `withTable` pair the begin and end calls.",
+    "**Ready-made components**: a log window (`logWindow`), toasts (`toast`), dialogs that return a Promise (`alert`, `confirm` and others), a frame rate panel and a data table.",
+    "**Appearance**: built-in themes (`Themes`) and appearance presets (`Appearance`); TTF or OTF fonts can be loaded, and common Simplified Chinese glyphs and Material icons are built in.",
+    "**Images and drawing**: `createTexture` shows an image or screenshot as a texture, and draw lists provide lines, shapes, text and images.",
+    "**Session control**: while running, switch touch passthrough, transparency and screenshot protection, collapse to a mini floating ball, save the window layout or capture the window as an image.",
+    "**Built-in examples**: 10 runnable examples; list them with `imgui.listExamples()` and read the source with `imgui.getExampleSource(name)`."
+  ],
+  "instruction_h3_script": "Using it in scripts",
+  "instruction_p_script": "The following script opens a floating window with a toggle, a slider and a button. The render callback runs once per frame, widgets are drawn again every frame, and values to keep are created with `imgui.ref`:",
+  "instruction_p_script_examples": "List the built-in examples and open one of them (it closes after 3 seconds):",
+  "instruction_script_notes": [
+    "Sizes and positions in the `createWindow` options are in dp, while coordinates and sizes inside a frame are in px; convert with `ui.dp()` and `ui.px()`.",
+    "AutoJs6 runs one session at a time, and a new session closes the old one; one session can submit several root windows.",
+    "`imgui` works only in Rhino scripts. Node.js and Bun scripts can start a Rhino script that opens the window with `engines.execScript` and talk to it through `events.broadcast`."
+  ],
+  "instruction_h3_requirements": "Requirements",
+  "instruction_requirements": [
+    "Android 7.0 or later, AutoJs6 6.8.0 or later, and a device that supports OpenGL ES 3.0.",
+    "Floating windows need the AutoJs6 floating window permission; the privileged layer needs Shizuku or Root set up in AutoJs6 and no floating window permission."
+  ],
+  "instruction_h3_faq": "FAQ",
+  "instruction_faq": [
+    {
+      "q": "Why some characters are shown as `?`",
+      "a": "The built-in font only covers common Simplified Chinese, kana and CJK punctuation, so Traditional-only and rare characters and Korean are shown as `?`. Pass `systemCjkFont: true` in the `createWindow` options to let the system draw missing characters, or load a TTF or OTF font with `fontPath`."
+    },
+    {
+      "q": "Why an existing window closes when a new one opens",
+      "a": "AutoJs6 runs only one ImGui session at a time, and a new session closes the old one, including sessions of other scripts. For several panels, submit several root windows with `withWindow` in the render callback of one session."
+    }
+  ],
+  "instruction_p_more": "See [AutoJs6 documentation > ImGui](https://docs.autojs6.com/#/imgui) for the complete API, and the [project homepage]({{ repo_url }}) for other information."
 }
