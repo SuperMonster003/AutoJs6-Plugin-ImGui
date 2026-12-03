@@ -95,7 +95,7 @@
 - [x] 性能面板: `imgui.statsOverlay()` 一键组件, 集成 `framerate` 数值 + `plotLines` 帧耗时曲线 + 阈值变色 (imguiPlus `addFps` 对标). (v1.6.0)
 - [x] 数据表格封装: `imgui.dataTable(id, headers, rows, opts)`, 内置行选中/增删/改行/清空/行点击回调与工具栏 (imguiPlus 表格 CRUD 族对标). (v1.6.0)
 - [x] 轻量引用语法糖: `{value: x}` / `imgui.ref(x)` 可直接用于全部有状态控件, 并保持现有 `imgui.bool` / `int` / `float` / `string` / `floats` Java 数组 API 完全兼容. (v1.6.0)
-- [x] 示例脚本随插件分发: 内置 `examples/widget-overview.js` 与清单, 提供 `listExamples` / `getExampleSource` / `runExample` 及插件能力元数据; 当前 AutoJs6 6.8 插件页尚未消费通用示例协议, 宿主接入后即可直接提供一键运行按钮. (v1.6.0)
+- [x] 示例脚本随插件分发: 内置 `examples/widget-overview.js` 与清单, 提供 `listExamples` / `getExampleSource` / `runExample` 及插件能力元数据; AutoJs6 6.8 插件页不读取通用示例协议, 没有一键运行按钮, 示例用 `runExample` 启动. (v1.6.0)
 
 ******
 
@@ -376,5 +376,5 @@
 - [已决 (2026-10-31 00:2x, 维护者选: A 保持现状, 推荐项)] Q21 R5.2 Activity 窗口遇到密度或字体大小变化: 宿主 MainActivity 的 configChanges 不含 density / fontScale, 系统重建 Activity, 表面随之消失 | 选项: A (推荐, 已先行) 会话以 configuration-changed 关闭, 与特权模式一致, 脚本可在 closed 里重建 / B 宿主 Manifest 加 density|fontScale, 宿主界面要自行刷新, 影响面大 / C 重建后把表面重新挂到新 Activity | 影响: R5.2 | 改选返工: B 改宿主 1 行加全面回归; C 约 1 个条目
 - [已决 (2026-10-31 00:2x, 维护者选: A 保持现状, 推荐项)] Q22 R5.2 系统 fontScale 变化时是否缩放控件: 原文是 density 或 fontScale 变化都按比例 ScaleAllSizes | 选项: A (推荐, 已先行) fontScale 只缩放字体, 与 Android 控件一致 (dp 尺寸不随字体设置变化), 且相对 createWindow 时的值 / B 按原文连 padding 等一起缩放 | 影响: R5.2 | 改选返工: 2 行
 - [已决 (2026-11-01 19:2x, 维护者选: B)] Q23 是否新增 `setNextWindowFocus` / `setNextWindowCollapsed`: R6.2 的文档写明脚本不能主动聚焦或折叠根窗口 | 选项: A (推荐, 已先行) 本阶段不加, 用户点按即可, 示例与文档已按此写 / B R7 加, 约 +4 个名称 (含 PascalCase 别名), 改 ImguiNames, surface 基线与 d.ts | 影响: R7 | 改选返工: 约半个条目 | 来源: imgui-r6
-- [已按推荐先行待确认] Q24 `DataTableHeader.render` 运行时从未读取, 但 d.ts 声明了它, 示例 data-table-demo 也在用 (R3 遗留) | 选项: A (推荐, 已先行) 运行时读取 header.render, 约 8 行 + 1 单测, 不作用于 selectable 首列 / B 从 d.ts 与示例删除, 示例改用 formatCell | 影响: R7.1 | 改选返工: 约半小时 | 来源: imgui-r7
-- [已按推荐先行待确认] Q25 特权模式的临时输入框在 Android 12 及以上收不到真实触摸: 层由 uid 2000 (或 root) 进程创建, 系统按 BLOCK_UNTRUSTED 丢弃层下全部窗口的触摸 (logcat: "Dropping untrusted touch event"), 空帧也一样, 所以框, 键盘与框外触摸都无效; R5.4 的验收用的是 performClick, 没有发现 | 选项: A (推荐, 已先行) 输入框打开期间用 Transaction.hide 隐藏层, 帧循环继续, 收起后 show, AIDL +1 方法, 约 40 行, 是 Q19 A 的延伸 / B 保持呈现空帧, 文档写明 Android 12+ 不能用手指输入 | 影响: R5.4, R7 | 改选返工: 约半小时 | 来源: imgui-r7
+- [已决 (2026-11-01 2x:xx, 维护者选: A 保持现状, 推荐项, 已随 v1.18.0 发布)] Q24 `DataTableHeader.render` 运行时从未读取, 但 d.ts 声明了它, 示例 data-table-demo 也在用 (R3 遗留) | 选项: A (推荐, 已先行) 运行时读取 header.render, 约 8 行 + 1 单测, 不作用于 selectable 首列 / B 从 d.ts 与示例删除, 示例改用 formatCell | 影响: R7.1 | 改选返工: 约半小时 | 来源: imgui-r7
+- [已决 (2026-11-01 2x:xx, 维护者选: A 保持现状, 推荐项, 已随 v1.18.0 发布)] Q25 特权模式的临时输入框在 Android 12 及以上收不到真实触摸: 层由 uid 2000 (或 root) 进程创建, 系统按 BLOCK_UNTRUSTED 丢弃层下全部窗口的触摸 (logcat: "Dropping untrusted touch event"), 空帧也一样, 所以框, 键盘与框外触摸都无效; R5.4 的验收用的是 performClick, 没有发现 | 选项: A (推荐, 已先行) 输入框打开期间用 Transaction.hide 隐藏层, 帧循环继续, 收起后 show, AIDL +1 方法, 约 40 行, 是 Q19 A 的延伸 / B 保持呈现空帧, 文档写明 Android 12+ 不能用手指输入 | 影响: R5.4, R7 | 改选返工: 约半小时 | 来源: imgui-r7
