@@ -62,4 +62,4 @@ imgui.runExample("widget-overview", { autoCloseMs: 3000 });
 
 AutoJs6 では ImGui のセッションを同時に 1 つしか実行できず, 新しいセッションは他のスクリプトのものも含めて古いセッションを閉じます. 複数のパネルが必要な場合は, 1 つのセッションの描画コールバックで `withWindow` を使って複数のルートウィンドウを提出してください.
 
-API の全体は [AutoJs6 ドキュメント > ImGui](https://docs.autojs6.com/#/imgui) を, その他の情報は [プロジェクトホームページ](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) を参照してください.
+API の全体は [AutoJs6 ドキュメント > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui) を, その他の情報は [プロジェクトホームページ](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) を参照してください.

@@ -62,4 +62,4 @@ The built-in font only covers common Simplified Chinese, kana and CJK punctuatio
 
 AutoJs6 runs only one ImGui session at a time, and a new session closes the old one, including sessions of other scripts. For several panels, submit several root windows with `withWindow` in the render callback of one session.
 
-See [AutoJs6 documentation > ImGui](https://docs.autojs6.com/#/imgui) for the complete API, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) for other information.
+See [AutoJs6 documentation > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui) for the complete API, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) for other information.

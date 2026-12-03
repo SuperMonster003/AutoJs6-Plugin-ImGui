@@ -117,5 +117,5 @@
       "a": "AutoJs6 runs only one ImGui session at a time, and a new session closes the old one, including sessions of other scripts. For several panels, submit several root windows with `withWindow` in the render callback of one session."
     }
   ],
-  "instruction_p_more": "See [AutoJs6 documentation > ImGui](https://docs.autojs6.com/#/imgui) for the complete API, and the [project homepage]({{ repo_url }}) for other information."
+  "instruction_p_more": "See [AutoJs6 documentation > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui) for the complete API, and the [project homepage]({{ repo_url }}) for other information."
 }

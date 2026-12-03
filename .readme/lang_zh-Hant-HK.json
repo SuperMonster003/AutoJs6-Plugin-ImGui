@@ -117,5 +117,5 @@
       "a": "AutoJs6 中同一時間只能有一個 ImGui 會話, 新建會話會關閉舊會話, 其他腳本的會話也是如此. 需要多個面板時, 在同一個會話的渲染回調中用 `withWindow` 提交多個根視窗."
     }
   ],
-  "instruction_p_more": "完整的 API 見 [AutoJs6 文檔 > ImGui](https://docs.autojs6.com/#/imgui), 其他資訊見 [項目主頁]({{ repo_url }})."
+  "instruction_p_more": "完整的 API 見 [AutoJs6 文檔 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui), 其他資訊見 [項目主頁]({{ repo_url }})."
 }

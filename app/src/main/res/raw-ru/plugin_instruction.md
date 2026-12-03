@@ -62,4 +62,4 @@ imgui.runExample("widget-overview", { autoCloseMs: 3000 });
 
 В AutoJs6 одновременно работает только один сеанс ImGui, и новый сеанс закрывает старый, в том числе сеансы других скриптов. Для нескольких панелей выводите несколько корневых окон через `withWindow` в функции отрисовки одного сеанса.
 
-Полное описание API - в [документации AutoJs6 > ImGui](https://docs.autojs6.com/#/imgui), другие сведения см. на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).
+Полное описание API - в [документации AutoJs6 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui), другие сведения см. на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).

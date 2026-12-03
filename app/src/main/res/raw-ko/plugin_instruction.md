@@ -62,4 +62,4 @@ imgui.runExample("widget-overview", { autoCloseMs: 3000 });
 
 AutoJs6 에서는 ImGui 세션을 한 번에 하나만 실행할 수 있으며, 새 세션은 다른 스크립트의 세션을 포함해 이전 세션을 닫습니다. 여러 패널이 필요하면 한 세션의 렌더 콜백에서 `withWindow` 로 여러 루트 창을 제출하세요.
 
-전체 API 는 [AutoJs6 문서 > ImGui](https://docs.autojs6.com/#/imgui) 를, 기타 정보는 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) 를 참고하세요.
+전체 API 는 [AutoJs6 문서 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui) 를, 기타 정보는 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) 를 참고하세요.

@@ -62,4 +62,4 @@ imgui.runExample("widget-overview", { autoCloseMs: 3000 });
 
 AutoJs6 中同一时间只能有一个 ImGui 会话, 新建会话会关闭旧会话, 其他脚本的会话也是如此. 需要多个面板时, 在同一个会话的渲染回调中用 `withWindow` 提交多个根窗口.
 
-完整的 API 见 [AutoJs6 文档 > ImGui](https://docs.autojs6.com/#/imgui), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).
+完整的 API 见 [AutoJs6 文档 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).

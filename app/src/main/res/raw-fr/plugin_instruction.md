@@ -62,4 +62,4 @@ La police intégrée ne couvre que le chinois simplifié courant, les kana et la
 
 AutoJs6 n'exécute qu'une session ImGui à la fois, et une nouvelle session ferme l'ancienne, y compris celles d'autres scripts. Pour plusieurs panneaux, soumettez plusieurs fenêtres racines avec `withWindow` dans le callback de rendu d'une même session.
 
-L'API complète est décrite dans [Documentation AutoJs6 > ImGui](https://docs.autojs6.com/#/imgui); les autres informations se trouvent sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).
+L'API complète est décrite dans [Documentation AutoJs6 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui); les autres informations se trouvent sur la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).

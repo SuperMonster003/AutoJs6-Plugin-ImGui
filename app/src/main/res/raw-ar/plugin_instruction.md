@@ -62,4 +62,4 @@ imgui.runExample("widget-overview", { autoCloseMs: 3000 });
 
 لا تعمل في AutoJs6 إلا جلسة ImGui واحدة في كل مرة, وتغلق الجلسة الجديدة الجلسة القديمة, بما فيها جلسات السكربتات الأخرى. لعدة لوحات قدم عدة نوافذ جذرية عبر `withWindow` في دالة الرسم لجلسة واحدة.
 
-راجع [وثائق AutoJs6 > ImGui](https://docs.autojs6.com/#/imgui) لواجهة API الكاملة, و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) لمعلومات أخرى.
+راجع [وثائق AutoJs6 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui) لواجهة API الكاملة, و [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) لمعلومات أخرى.

@@ -62,4 +62,4 @@ La fuente integrada solo cubre el chino simplificado común, los kana y la puntu
 
 AutoJs6 ejecuta una sola sesión de ImGui a la vez, y una sesión nueva cierra la anterior, incluidas las de otros scripts. Para varios paneles, envíe varias ventanas raíz con `withWindow` en el callback de renderizado de una misma sesión.
 
-Consulte [Documentación de AutoJs6 > ImGui](https://docs.autojs6.com/#/imgui) para la API completa, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) para más información.
+Consulte [Documentación de AutoJs6 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui) para la API completa, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui) para más información.

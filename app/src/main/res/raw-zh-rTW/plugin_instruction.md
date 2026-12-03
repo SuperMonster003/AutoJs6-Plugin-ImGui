@@ -62,4 +62,4 @@ imgui.runExample("widget-overview", { autoCloseMs: 3000 });
 
 AutoJs6 中同一時間只能有一個 ImGui 工作階段, 新建工作階段會關閉舊的, 其他指令碼的工作階段也是如此. 需要多個面板時, 在同一個工作階段的繪製回呼中用 `withWindow` 提交多個根視窗.
 
-完整的 API 見 [AutoJs6 文件 > ImGui](https://docs.autojs6.com/#/imgui), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).
+完整的 API 見 [AutoJs6 文件 > ImGui](https://supermonster003.github.io/AutoJs6-Documentation/#/imgui), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-ImGui).
