@@ -175,6 +175,13 @@ imgui.runExample("widget-overview");
 
 ******
 
+#### v1.18.3
+
+###### 2026/12/03
+
+* `优化` 插件中心中的使用说明重新编写, 分为开始使用, 主要功能, 在脚本中使用, 运行要求与常见问题五部分
+* `优化` 指向 autojs6.com 的链接改为 GitHub 上的地址 (该域名将于 2027 年 3 月到期)
+
 #### v1.18.2
 
 ###### 2026/11/18
@@ -187,15 +194,6 @@ imgui.runExample("widget-overview");
 
 * `修复` session.on: createWindow 返回后才注册的 ready 监听器收不到事件, 因为窗口通常在返回前就已准备好. 现在这样的监听器会收到一次
 * `修复` session.once: 监听器收不到第二个参数 session. 现在和 session.on 一样传入 (event, session)
-
-#### v1.18.0
-
-###### 2026/11/01
-
-* `新增` setNextWindowFocus() 和 setNextWindowCollapsed(collapsed, condition) 让脚本可以聚焦或折叠会话里的某个窗口, 作用于下一个 begin 或 withWindow. 示例 multi-window 为这两项各加了一个按钮
-* `修复` dataTable: 列的 render 函数写在文档里却从未被调用, 现在它会绘制这一列的单元格
-* `修复` launchPrivileged: 在 Android 12 及以上, 手指点不到临时输入框和键盘, 点框外也不会收起输入框. 现在输入框打开期间会隐藏特权层
-* `优化` imgui.d.ts 现在准确描述全部 API: 每个成员都有注释, 写明单位和线程, alert / confirm / singleChoice / multiChoice 有了具体的参数形式, 每个会话事件有各自的字段, 选项名拼错时 TypeScript 会报错. 同时去掉了从未生效的 toast 选项 title 和 background. 全部内置示例都能通过 tsc --strict 检查
 
 ##### 更多发行历史可参阅
 

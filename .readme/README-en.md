@@ -175,6 +175,13 @@ Common APIs also have PascalCase aliases (e.g. `ui.Button` equals `ui.button`). 
 
 ******
 
+#### v1.18.3
+
+###### 2026/12/03
+
+* `Improvement` Rewrote the instructions shown in Plugin Center in five parts: getting started, main features, using it in scripts, requirements and FAQ
+* `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
+
 #### v1.18.2
 
 ###### 2026/11/18
@@ -187,15 +194,6 @@ Common APIs also have PascalCase aliases (e.g. `ui.Button` equals `ui.button`). 
 
 * `Fix` session.on: a ready listener added after createWindow returned never ran, because the window is usually ready by then. It now gets the event once
 * `Fix` session.once: the listener did not get the session as its second argument. It now gets (event, session), the same as with session.on
-
-#### v1.18.0
-
-###### 2026/11/01
-
-* `Feature` setNextWindowFocus() and setNextWindowCollapsed(collapsed, condition) let a script focus or fold one window of a session, for the next begin or withWindow. The example multi-window has a button for each
-* `Fix` dataTable: the render function of a column was documented but never called. It now draws the cells of that column
-* `Fix` launchPrivileged: on Android 12 and later, touches on the temporary text box and the keyboard did not arrive, and a touch outside did not close the box. The layer is now hidden while the box is open
-* `Improvement` imgui.d.ts describes the API precisely: every member has a comment with its units and thread, alert / confirm / singleChoice / multiChoice have real signatures, each session event has its own fields, and a misspelled option name is now an error in TypeScript. The toast options title and background, which never did anything, are gone. All bundled examples pass tsc --strict
 
 ##### For more release history
 

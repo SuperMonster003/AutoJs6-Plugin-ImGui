@@ -175,6 +175,13 @@ imgui.runExample("widget-overview");
 
 ******
 
+#### v1.18.3
+
+###### 2026/12/03
+
+* `改善` プラグインセンターの使い方の説明を, はじめに, 主な機能, スクリプトでの使い方, 動作要件, よくある質問の 5 部構成に書き直し
+* `改善` autojs6.com へのリンクを GitHub 上のアドレスに変更 (このドメインは 2027 年 3 月で期限切れ)
+
 #### v1.18.2
 
 ###### 2026/11/18
@@ -187,15 +194,6 @@ imgui.runExample("widget-overview");
 
 * `修正` session.on: createWindow から戻った後に登録した ready リスナーはイベントを受け取れませんでした. ウィンドウはふつう戻る前に準備が終わるためです. このようなリスナーも 1 回受け取るようになりました
 * `修正` session.once: リスナーが第 2 引数の session を受け取れませんでした. session.on と同じく (event, session) を受け取るようになりました
-
-#### v1.18.0
-
-###### 2026/11/01
-
-* `機能` setNextWindowFocus() と setNextWindowCollapsed(collapsed, condition) により, スクリプトからセッション内のウィンドウをフォーカスしたり折りたたんだりできます. 次の begin または withWindow に作用します. サンプル multi-window にそれぞれのボタンを追加しました
-* `修正` dataTable: 列の render 関数はドキュメントに記載されていましたが呼び出されていませんでした. この列のセルを描画するようになりました
-* `修正` launchPrivileged: Android 12 以降では一時テキストボックスとキーボードへのタッチが届かず, ボックスの外をタッチしても閉じませんでした. ボックスを開いている間は特権レイヤーを隠すようになりました
-* `改善` imgui.d.ts が API を正確に記述するようになりました: すべてのメンバーに単位とスレッドを記したコメントがあり, alert / confirm / singleChoice / multiChoice には具体的なシグネチャがあり, セッションイベントごとに固有のフィールドがあり, オプション名の綴りを間違えると TypeScript がエラーにします. 効果のなかった toast のオプション title と background は削除しました. 同梱のサンプルはすべて tsc --strict を通ります
 
 ##### その他のリリース履歴
 

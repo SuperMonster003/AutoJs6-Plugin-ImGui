@@ -175,6 +175,13 @@ imgui.runExample("widget-overview");
 
 ******
 
+#### v1.18.3
+
+###### 2026/12/03
+
+* `개선` 플러그인 센터의 사용 설명을 시작하기, 주요 기능, 스크립트에서 사용하기, 요구 사항, 자주 묻는 질문의 다섯 부분으로 다시 작성함
+* `개선` autojs6.com으로 연결되던 링크를 GitHub 주소로 변경함 (해당 도메인은 2027년 3월에 만료됨)
+
 #### v1.18.2
 
 ###### 2026/11/18
@@ -187,15 +194,6 @@ imgui.runExample("widget-overview");
 
 * `수정` session.on: createWindow가 반환된 뒤에 등록한 ready 리스너는 이벤트를 받지 못했습니다. 창은 보통 반환되기 전에 준비가 끝나기 때문입니다. 이제 이런 리스너도 이벤트를 한 번 받습니다
 * `수정` session.once: 리스너가 두 번째 인수 session을 받지 못했습니다. 이제 session.on과 같이 (event, session)을 받습니다
-
-#### v1.18.0
-
-###### 2026/11/01
-
-* `기능` setNextWindowFocus() 와 setNextWindowCollapsed(collapsed, condition) 로 스크립트가 세션 안의 창에 포커스를 주거나 창을 접을 수 있습니다. 다음 begin 또는 withWindow 에 적용됩니다. 예제 multi-window 에 각각의 버튼을 추가했습니다
-* `수정` dataTable: 열의 render 함수는 문서에 있었지만 호출되지 않았습니다. 이제 해당 열의 셀을 그립니다
-* `수정` launchPrivileged: Android 12 이상에서 임시 입력 상자와 키보드에 터치가 전달되지 않았고, 상자 바깥을 터치해도 닫히지 않았습니다. 이제 상자가 열려 있는 동안 특권 레이어를 숨깁니다
-* `개선` imgui.d.ts 가 API 를 정확하게 설명합니다: 모든 멤버에 단위와 스레드를 적은 주석이 있고, alert / confirm / singleChoice / multiChoice 에 구체적인 시그니처가 있으며, 세션 이벤트마다 고유한 필드가 있고, 옵션 이름을 잘못 쓰면 TypeScript 가 오류를 냅니다. 효과가 없던 toast 옵션 title 과 background 는 제거했습니다. 포함된 모든 예제가 tsc --strict 를 통과합니다
 
 ##### 더 많은 릴리스 기록
 
