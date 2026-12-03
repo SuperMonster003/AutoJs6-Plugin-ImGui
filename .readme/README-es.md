@@ -177,7 +177,7 @@ Las API comunes también tienen alias en PascalCase (p. ej., `ui.Button` equival
 
 #### v1.18.3
 
-###### 2026/12/03
+###### 2026/12/04
 
 * `Mejora` Se reescribieron las instrucciones del Centro de plugins en cinco partes: primeros pasos, funciones principales, uso en scripts, requisitos y preguntas frecuentes
 * `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
