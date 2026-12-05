@@ -1,5 +1,5 @@
 From 4ca15bcdc63f257ec8c58de32cfc7242d7f489f6 Mon Sep 17 00:00:00 2001
-From: SuperMonster003 <wu2du2mo2gu0@gmail.com>
+From: SuperMonster003 <30370009+SuperMonster003@users.noreply.github.com>
 Date: Thu, 29 Oct 2026 22:54:19 +0800
 Subject: [PATCH 0/7] R8 render thread prototype, base 9c1b366 (evaluation only, not merged)
 
@@ -428,7 +428,7 @@ index d9bac20..f6962ae 100644
 
 
 From c01e4cd77a884423a033d7e6f7883c43eeb05977 Mon Sep 17 00:00:00 2001
-From: SuperMonster003 <wu2du2mo2gu0@gmail.com>
+From: SuperMonster003 <30370009+SuperMonster003@users.noreply.github.com>
 Date: Thu, 29 Oct 2026 22:32:57 +0800
 Subject: [PATCH 2/7] R8 prototype: snapshot and replay render thread modes
  (createWindow renderThread option)
@@ -1691,7 +1691,7 @@ index f6962ae..43cf923 100644
 
 
 From 22433001fda9ec2ec400e418fd596a3e77ff6878 Mon Sep 17 00:00:00 2001
-From: SuperMonster003 <wu2du2mo2gu0@gmail.com>
+From: SuperMonster003 <30370009+SuperMonster003@users.noreply.github.com>
 Date: Thu, 29 Oct 2026 22:36:23 +0800
 Subject: [PATCH 3/7] R8: device measurement script (frame time, touch latency,
  sleep freeze, threads, memory)
@@ -2267,7 +2267,7 @@ index 0000000..e8605e4
 
 
 From 4bcf22088dd162e1080939e72e0c2f1f409bed58 Mon Sep 17 00:00:00 2001
-From: SuperMonster003 <wu2du2mo2gu0@gmail.com>
+From: SuperMonster003 <30370009+SuperMonster003@users.noreply.github.com>
 Date: Thu, 29 Oct 2026 22:41:08 +0800
 Subject: [PATCH 4/7] R8 prototype: select the render thread mode before init
  takes ownership; script uses dp window sizes and the callback api for the
@@ -2384,7 +2384,7 @@ index e8605e4..8ea0fe0 100644
 
 
 From 73553c00f891f35f3a35c87ce3939598c5a830c5 Mon Sep 17 00:00:00 2001
-From: SuperMonster003 <wu2du2mo2gu0@gmail.com>
+From: SuperMonster003 <30370009+SuperMonster003@users.noreply.github.com>
 Date: Thu, 29 Oct 2026 22:45:07 +0800
 Subject: [PATCH 5/7] test(r8): wait for the first frame before calibration
 
@@ -2466,7 +2466,7 @@ index 8ea0fe0..7812aea 100644
 
 
 From c281bbbaabfc4963192622ac9892c9d38748745e Mon Sep 17 00:00:00 2001
-From: SuperMonster003 <wu2du2mo2gu0@gmail.com>
+From: SuperMonster003 <30370009+SuperMonster003@users.noreply.github.com>
 Date: Thu, 29 Oct 2026 22:48:20 +0800
 Subject: [PATCH 6/7] test(r8): table shows the median of repeated runs
 
@@ -2536,7 +2536,7 @@ index 7812aea..e30c54a 100644
 
 
 From 4ca15bcdc63f257ec8c58de32cfc7242d7f489f6 Mon Sep 17 00:00:00 2001
-From: SuperMonster003 <wu2du2mo2gu0@gmail.com>
+From: SuperMonster003 <30370009+SuperMonster003@users.noreply.github.com>
 Date: Thu, 29 Oct 2026 22:52:19 +0800
 Subject: [PATCH 7/7] test(r8): table reports sleep latency p95 and the render
  thread count
